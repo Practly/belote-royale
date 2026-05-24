@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belote Coinchée</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ FOND : VIDÉO ANIMÉE (Ken Burns sur la photo casino) ═══ -->
+  <video id="bg-img" autoplay muted loop playsinline>
+    <source src="assets/bg-casino.mp4" type="video/mp4">
+  </video>
+
+  <!-- Dégradé table interactive (cache les cartes statiques de la photo) -->
+  <div id="table-overlay"></div>
+
+  <!-- ═══ LABELS PERSONNAGES (flottent sur la photo) ═══ -->
+
+  <div class="char-label" id="cl-0">
+    <div class="char-name active-ring" id="ring-0">Fabienne</div>
+    <div class="char-info" id="bid-0"></div>
+    <div class="card-count" id="count-0">8</div>
+    <div class="thinking hidden" id="think-0"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="char-label" id="cl-3">
+    <div class="char-name" id="ring-3">Linda</div>
+    <div class="char-info" id="bid-3"></div>
+    <div class="card-count" id="count-3">8</div>
+    <div class="thinking hidden" id="think-3"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="char-label" id="cl-1">
+    <div class="char-name" id="ring-1">Serge</div>
+    <div class="char-info" id="bid-1"></div>
+    <div class="card-count" id="count-1">8</div>
+    <div class="thinking hidden" id="think-1"><span></span><span></span><span></span></div>
+  </div>
+
+  <!-- ═══ ZONE PLI (centre table) ═══ -->
+  <div id="trick-zone"></div>
+  <div id="trick-counter" class="hidden"></div>
+
+  <!-- ═══ ZONE JOUEUR (bas de l'écran) ═══ -->
+  <div id="player-zone">
+    <img id="hand-bg" src="assets/hand.png" alt="">
+    <div id="human-cards"></div>
+    <div id="turn-pill" class="hidden">&#9679; A TOI DE JOUER</div>
+  </div>
+
+  <!-- ═══ UI OVERLAYS ═══ -->
+
+  <!-- Score haut-gauche -->
+  <div id="score-panel">
+    <div class="score-logo">&#9824; BELOTE COINCHEE</div>
+    <div class="score-row"><span class="slbl">Nous</span><span class="snum" id="sc-nous">0</span></div>
+    <div class="score-row"><span class="slbl">Eux</span><span class="snum" id="sc-eux">0</span></div>
+    <div class="score-sub">/ 1000</div>
+  </div>
+
+  <!-- Atout haut-centre -->
+  <div id="trump-badge" class="hidden">
+    <span class="trump-lbl">ATOUT</span>
+    <span id="trump-suit-icon"></span>
+    <span id="trump-pts-val"></span>
+  </div>
+
+  <!-- Horloge haut-droite -->
+  <div id="clock"></div>
+
+  <!-- ═══ ENCHÈRES ═══ -->
+  <div id="bid-panel" class="hidden">
+    <div class="bid-title">Vos encheres</div>
+    <div class="bid-amount-row">
+      <button class="circle-btn" id="bid-minus">&#8722;</button>
+      <span id="bid-value">80</span>
+      <button class="circle-btn" id="bid-plus">+</button>
+    </div>
+    <div class="suit-row">
+      <button class="suit-btn" data-suit="&#9824;">&#9824;</button>
+      <button class="suit-btn red" data-suit="&#9829;">&#9829;</button>
+      <button class="suit-btn red" data-suit="&#9830;">&#9830;</button>
+      <button class="suit-btn" data-suit="&#9827;">&#9827;</button>
+    </div>
+    <div class="bid-btns">
+      <button class="act-btn green" id="btn-bid" disabled>Annoncer</button>
+      <button class="act-btn" id="btn-pass">Passer</button>
+      <button class="act-btn crimson hidden" id="btn-contrer">Contrer</button>
+      <button class="act-btn purple hidden" id="btn-surcontrer">Surcontrer</button>
+    </div>
+  </div>
+
+  <!-- ═══ FIN MANCHE ═══ -->
+  <div id="scoring-panel" class="hidden">
+    <div id="scoring-body"></div>
+    <button class="act-btn green" id="btn-next">Manche suivante &#8594;</button>
+  </div>
+
+  <!-- ═══ FLASH ANNONCE ═══ -->
+  <div id="announce" class="hidden"></div>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
